@@ -46,6 +46,15 @@ El aspecto "hecho con IA" no se debe a un único elemento, sino a la acumulació
 22. **Sopa de Divs (*Div Soup*):** Ausencia de etiquetas semánticas HTML5 reales, anidando docenas de `<div>` sin `<header>`, `<nav>`, `<main>`, `<section>`, `<article>` ni `<footer>`.
 23. **Metaetiquetas de Constructores Automáticos:** Huellas en el `<head>` que delatan plataformas automáticas (`<meta name="generator" content="Framer / Wix / 10Web / Durable">`).
 24. **Cabeceras Móviles Saturadas y Desbordamiento:** Forzar barras de navegación de escritorio, múltiples botones de texto o selectores horizontales en pantallas móviles (< 880px) provocando que se corten los botones hacia la derecha. Toda cabecera móvil debe usar obligatoriamente un menú de hamburguesa limpio con panel drawer accesible.
+25. **Funcionalidades Falsas (*Dead UI*):** Botones, formularios y enlaces que aparentan funcionalidad y no ejecutan nada. Es la huella más destructiva de todas, porque no se ve en una captura de pantalla: se descubre cuando el usuario hace clic.
+    * **Manifestaciones prohibidas:** `<a href="#">` como acción; `javascript:void(0)` en cualquier elemento; `<button>` sin manejador asociado; formularios sin `action` ni `submit` interceptado; campos que no persisten al recargar; toggles que no cambian estado; pestañas que no cambian de panel; enlaces a rutas inexistentes; botones de descarga que no descargan; buscadores que no buscan.
+    * **Regla:** toda superficie interactiva cumple lo que promete o no existe. Un elemento con apariencia de control y sin efecto es un defecto crítico, no un placeholder aceptable.
+    * **Si el backend aún no existe:** se declara explícitamente como no disponible con `disabled` y un motivo visible (*"Disponible próximamente"*), o se elimina el elemento. Nunca se simula la acción ni se muestra una confirmación falsa.
+    * **Verificación obligatoria:** cada elemento interactivo se activa una vez y se comprueba que produce un efecto observable (navegación, cambio de estado, petición de red, mensaje). Si no produce ninguno, es *Dead UI*.
+26. **Deriva Visual entre Páginas (*Visual Drift*):** Cada página con estilos, márgenes, botones o tipografías distintas. Es la huella que aparece cuando cada pantalla se genera en una sesión separada sin un sistema que la contenga.
+    * **Manifestaciones prohibidas:** tres variantes distintas de botón primario; dos escalas de espaciado conviviendo; dos familias tipográficas para el mismo rol; radios de esquina arbitrarios por página; colores de acento ligeramente diferentes; el mismo componente re-implementado con otro nombre; estilos locales que duplican un token existente.
+    * **Regla:** todo valor visual proviene de los tokens del sistema (`design-system.md`). Un componente se reutiliza o se extiende con variantes declaradas; no se re-implementa. Prohibido declarar un valor literal que ya existe como token.
+    * **Verificación obligatoria:** se comparan dos páginas cualesquiera del mismo sitio y deben compartir tipografías, escala de espaciado, radios, botones y paleta. Cualquier diferencia no declarada en `DESIGN-SPEC.md` es deriva.
 
 ---
 

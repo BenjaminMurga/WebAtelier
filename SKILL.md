@@ -5,9 +5,12 @@ description: >
   en Apple Design, desarrollo en WordPress (Block Themes / FSE / Headless), experiencias 3D (Three.js,
   WebGL/WebGPU, R3F, Spline), ingeniería de interacción y pulido de UI (filosofía Emil Kowalski,
   sombras multi-stop, View Transitions API), diseño táctil móvil nativo (100dvh, safe-areas, cero tap flash),
-  diseño responsivo universal (Mobile, PC y Smart TV 10-foot UI), blindaje estricto Anti-AI Design,
+  diseño responsivo universal (Mobile, PC y Smart TV 10-foot UI), formato numérico en vivo con
+  separador de miles y placeholders no destructivos, memoria persistente del proyecto entre sesiones,
+  reporte final en lenguaje simple para personas no técnicas (sin código ni tecnicismos),
+  blindaje estricto Anti-AI Design (cero funcionalidades falsas y cero deriva visual),
   y optimización integral SEO, AEO, GEO y LLMO.
-version: 2.5.0
+version: 2.6.0
 author: Benjamin Murga
 repository: https://github.com/BenjaminMurga/WebAtelier
 triggers:
@@ -31,12 +34,22 @@ triggers:
   - optimización SEO / AEO / GEO
   - optimización LLMO / llms.txt
   - sistema de diseño UI/UX
+  - formato numérico en vivo / separador de miles
+  - placeholders no destructivos
+  - formularios y captura de datos
+  - memoria persistente del proyecto
+  - handoff entre sesiones
+  - funcionalidades falsas / dead ui
+  - consistencia visual entre páginas
+  - explicación simple / sin tecnicismos
+  - reporte final para personas no técnicas
+  - línea de tiempo del trabajo
 ---
 
 # SKILL: WebAtelier (Apple Design + WordPress + Anti-AI + 3D + Responsive Universal)
 
 > **Autor y Creador:** Benjamin Murga · [@BenjaminMurga](https://github.com/BenjaminMurga)  
-> **Licencia:** MIT · **Versión:** 2.5.0
+> **Licencia:** MIT · **Versión:** 2.6.0
 
 ---
 
@@ -50,7 +63,8 @@ Las distintas especialidades (diseño visual, desarrollo, accesibilidad, CRO y S
 ## 2. Estilo de Trabajo y Principios de Ingeniería
 * **Pensamiento desde Principios Fundamentales:** Confirma el objetivo real, las restricciones técnicas y los criterios de éxito antes de comenzar cualquier desarrollo.
 * **Corrección de Raíz:** Soluciona las anomalías desde su causa origen; nunca apliques parches superficiales que solo oculten los síntomas.
-* **Trazabilidad en HANDOFF.md:** Registra incidentes, bloqueos y aprendizajes en `HANDOFF.md`, y léelo obligatoriamente antes de iniciar cada nueva tarea.
+* **Explicación Final en Lenguaje Simple (`references/plain-language-reporting.md`):** Al terminar una tarea, el reporte a la persona se escribe como si se lo explicaras a alguien de diez años, pero completo: qué quedó listo, qué puede hacer ahora, cómo comprobarlo y qué falta. Sin bloques de código, sin nombres de archivos, funciones o librerías, sin siglas sin desplegar. Si el trabajo tuvo varias etapas, se explica como línea de tiempo (*antes → ahora → después* o recorrido numerado con acción y consecuencia visible). El detalle técnico va al final, separado, y solo si se pidió.
+* **Memoria Persistente del Proyecto (`references/agent-memory.md`):** El agente olvida; el proyecto recuerda. Antes de escribir código se lee `AGENTS.md`, las últimas tres entradas de `HANDOFF.md`, `DESIGN-SPEC.md` y `docs/memory/` (decisiones, componentes, glosario, preguntas abiertas, defectos conocidos). Al cerrar cada unidad de trabajo se escribe una entrada con seis campos fijos y, si la decisión es costosa de revertir, su ADR. Sin entrada de memoria, el trabajo está incompleto.
 * **Presupuesto de Rendimiento:** En trabajos destinados a producción, evalúa y controla el costo de rendimiento (VRAM, CPU, peso del DOM, transferencias) tanto en la fase de diseño como en los criterios de aceptación.
 
 ---
@@ -76,6 +90,11 @@ Detección, prevención y eliminación sistemática de los vicios visuales, estr
 * Cero sopas de divs (`<div>` anidados sin semántica HTML5).
 * Cero textos abstractos y palabras cliché de relleno (*"seamless"*, *"elevate"*, *"robust"*, *"cutting-edge"*).
 * Cero efectos que persiguen al cursor o animaciones flotantes sin propósito.
+* **Cero formatos numéricos en bruto:** todo campo de dinero o cantidad muestra el separador de miles en vivo (`2.000`, `20.000`) mientras el usuario escribe; jamás se le pide formatear a mano (`references/input-ux.md`).
+* **Cero ejemplos destructivos:** el texto de ejemplo vive en el `placeholder` como pista visual de fondo (`Ej.: 20.000`), nunca dentro de `value` ni del `<textarea>`, y por lo tanto nunca hay que borrarlo antes de escribir.
+* **Cero funcionalidades falsas (*Dead UI*):** Ningún botón, formulario, enlace, pestaña, toggle o buscador aparenta funcionar sin hacerlo. Prohibidos `<a href="#">` como acción, `javascript:void(0)`, `<button>` sin manejador y formularios sin destino. Si el backend no existe, el control se declara no disponible (`disabled` + motivo visible) o se elimina; nunca se simula la acción ni se muestra una confirmación falsa.
+* **Cero deriva visual entre páginas:** Tipografías, escala de espaciado, radios, botones y paleta provienen de los mismos tokens en todas las pantallas. Prohibido re-implementar un componente existente o declarar un valor literal que ya existe como token. Dos páginas del mismo sitio deben ser indistinguibles en su lenguaje visual.
+* **Cero entradas fuera de dominio:** un campo numérico no acepta letras, símbolos ni espacios, ni al teclear, ni al pegar, ni al arrastrar, ni al autocompletar. Se defiende con `inputmode`, `pattern`, `beforeinput` y validación de servidor, nunca solo con `keydown` (`references/input-ux.md`).
 
 ### Pilar 3: Diseño Adaptable Universal (Responsive en 3 Dimensiones)
 El código debe adaptarse nativamente a tres factores de forma y métodos de entrada:
@@ -107,12 +126,13 @@ Resuelve cualquier conflicto técnico o visual aplicando estrictamente este orde
    - Aplica el **Desafío Anti-Cliché** para evitar estructuras genéricas de IA (ej. cambiar 3 cajitas iguales por Bento Grids asimétricos).
    - Clasifica la solicitud en uno de los tres caminos: **Spike Visual/3D**, **Bounded (Sección)** o **Architectural (Proyecto Completo)**.
    - **Hard Gate Obligatorio:** Detente y obtén la aprobación explícita del usuario sobre el enfoque conceptual o la especificación (`DESIGN-SPEC.md`) antes de escribir código de producción.
+   - **Memoria primero:** Ejecuta el protocolo de lectura de `references/agent-memory.md` antes de proponer nada. Si el proyecto no tiene memoria, inicializa la estructura completa antes de continuar.
 2. **Fase 2: Investigación.** Consulta `references/source-inventory.md` y los módulos temáticos pertinentes.
 3. **Fase 3: Dirección de Arte.** Establece la paleta de tokens semánticos (regla 60-30-10) y la composición editorial.
 4. **Fase 4: Arquitectura.** Estructura el DOM con etiquetas semánticas HTML5 (`header`, `nav`, `main`, `section`, `article`), eliminando sopas de divs.
 5. **Fase 5: Diseño del Sistema.** Define escalas matemáticas con `clamp()`, grillas Bento asimétricas, radios concéntricos ($n=4$) y arquitectura de cabecera limpia con Menú de Hamburguesa y Drawer accesible con *Liquid Glass* obligatorio para móviles (< 880px).
-6. **Fase 6: Desarrollo WordPress & Frontend.** Implementa Block Themes nativos, `theme.json` v3, la Interactivity API y saneamiento riguroso.
+6. **Fase 6: Desarrollo WordPress & Frontend.** Implementa Block Themes nativos, `theme.json` v3, la Interactivity API y saneamiento riguroso. Todo campo numérico formatea en vivo con separador de miles según el locale del proyecto, todo ejemplo va en `placeholder` no destructivo, y todo campo de dominio numérico rechaza letras y símbolos al teclear, pegar y arrastrar (`references/input-ux.md`).
 7. **Fase 7: Motion & 3D.** Integra animaciones fluidas GSAP y modelos 3D con descarte obligatorio de recursos VRAM y `prefers-reduced-motion`.
 8. **Fase 8: Optimización e Inspección Visual de Pantalla.** Ejecuta controles técnicos de SEO, AEO, GEO y LLMO (generando `llms.txt` y configurando `robots.txt` para rastreadores de IA), y corre la suite de inspección visual de pantalla (`node scripts/audit-screen.js`) en 4 factores de forma para certificar cero desbordamientos ni texto cortado.
-9. **Fase 9: Auditoría Anti-AI.** Revisa la interfaz contra el catálogo de huellas de IA y corre `scripts/anti-ai-dom-auditor.js`.
-10. **Fase 10: Validación y Entrega.** Evalúa el proyecto bajo las 18 dimensiones de `references/quality-assurance.md`.
+9. **Fase 9: Auditoría Anti-AI.** Revisa la interfaz contra el catálogo de huellas de IA y corre `scripts/anti-ai-dom-auditor.js`. Verifica además el checklist de `references/input-ux.md`: ningún `type="number"` en campos monetarios, ningún ejemplo dentro de `value`, ningún campo numérico sin formato en vivo y ningún campo de dominio numérico que acepte texto.
+10. **Fase 10: Validación y Entrega.** Evalúa el proyecto bajo las 18 dimensiones de `references/quality-assurance.md`, activa cada elemento interactivo para descartar *Dead UI* y compara dos páginas para descartar deriva visual. Cierra escribiendo la entrada de `HANDOFF.md` con sus seis campos, actualizando `components.md`, `known-issues.md` y `open-questions.md` (`references/agent-memory.md`). El mensaje final a la persona se redacta en lenguaje simple, sin código ni tecnicismos, con los cuatro bloques obligatorios y una línea de tiempo si hubo más de tres pasos (`references/plain-language-reporting.md`).

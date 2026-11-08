@@ -11,7 +11,7 @@
 
 1. **Brainstorming y Concepción Creativa:** Descubrimiento guiado de la identidad visual (Apple Minimalist, Swiss Typography, Nordic Organic, Warm Luxury), desafío a los clichés de IA, clasificación en 3 caminos de ejecución (Spike, Bounded, Architectural) y aprobación obligatoria del usuario (*Hard Gate*) antes de programar (`references/design-brainstorming.md`).
 2. **Filosofía Apple HIG:** Claridad visual, deferencia hacia el contenido, profundidad espacial mediante Liquid Glass (`backdrop-filter: blur(20px)`), curvatura continua ($n=4$), radios concéntricos y física de resortes (*spring physics*).
-2. **Blindaje Anti-AI Design:** Detección y erradicación estricta de las huellas de IA (degradados morado-azul en titulares, `background-clip: text`, halos neón, palabras en cursiva solitaria, badges "AI-Powered", sopa de divs y vocabulario cliché).
+2. **Blindaje Anti-AI Design:** Detección y erradicación estricta de las 26 huellas de IA (degradados morado-azul en titulares, `background-clip: text`, halos neón, palabras en cursiva solitaria, badges "AI-Powered", sopa de divs, vocabulario cliché, funcionalidades falsas o *Dead UI* y deriva visual entre páginas).
 3. **Diseño Adaptable Universal (3 Dimensiones):**
    - Móviles y tabletas (0–767px): Mobile-first, áreas táctiles de 44×44px, cero dependencia de hover y cabecera limpia con Menú Drawer accesible.
    - PC y Laptops (1024–1440px+): CSS Grid dinámico (`repeat(auto-fit, minmax(280px, 1fr))`) y microinteracciones de puntero.
@@ -29,6 +29,20 @@
    - Encabezados conversacionales en formato de pregunta.
    - Vinculación de entidades a Wikidata (`sameAs`) y fuentes oficiales verificables.
    - Archivo canónico `llms.txt` y configuración permisiva de `robots.txt` para rastreadores de IA (`GPTBot`, `PerplexityBot`, `ClaudeBot`).
+7. **Contrato de Captura de Datos:**
+   - Formato numérico en vivo con separador de miles mientras se escribe (`2000` se muestra como `2.000` y `20000` como `20.000`), con separador derivado del locale del proyecto, cursor estable al editar y valor crudo enviado al servidor (`references/input-ux.md`).
+   - Prohibición de `type="number"` en campos monetarios y de cantidades.
+   - Restricción de dominio: un campo numérico rechaza letras, símbolos y espacios al teclear, pegar, arrastrar y autocompletar, con `inputmode="numeric"`, `pattern="[0-9]*"`, filtrado en `beforeinput` y validación en el servidor.
+   - Placeholders no destructivos: el ejemplo (`Ej.: 20.000`) es una pista de fondo que desaparece al escribir, nunca un `value` precargado que haya que borrar.
+8. **Memoria Persistente del Proyecto:**
+   - El agente olvida; el proyecto recuerda. `AGENTS.md` (contrato), `HANDOFF.md` append-only con seis campos fijos, `DESIGN-SPEC.md` y `docs/memory/` (decisiones con ADR ligero, inventario de componentes, glosario, preguntas abiertas y defectos conocidos) (`references/agent-memory.md`).
+   - Protocolo de lectura obligatoria antes de escribir código y de escritura antes de declarar terminado el trabajo.
+   - Reglas de higiene: append-only, sin secretos, sin código generado, ventana de 20 sesiones con archivo histórico.
+9. **Explicación Final en Lenguaje Simple:**
+   - Al terminar una tarea, el reporte a la persona se escribe como si fuera para alguien de diez años, pero completo: qué quedó listo, qué puede hacer ahora, cómo comprobarlo y qué falta (`references/plain-language-reporting.md`).
+   - Sin bloques de código, sin nombres de archivos, funciones o librerías, sin siglas sin desplegar y sin afirmar que algo está probado sin haberlo probado.
+   - El trabajo de varias etapas se cuenta como línea de tiempo (*antes → ahora → después* o recorrido numerado con acción y consecuencia visible).
+   - Dos públicos, dos registros: `HANDOFF.md` técnico para agentes, mensaje de respuesta simple para la persona.
 
 ## Comandos Rápidos de Instalación y Auditoría
 

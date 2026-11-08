@@ -13,7 +13,7 @@
 
 > **Live Website / Demo en Vivo:** **[https://benjaminmurga.github.io/WebAtelier/](https://benjaminmurga.github.io/WebAtelier/)**  
 > **Architect & Creator:** **Benjamin Murga** · [@BenjaminMurga](https://github.com/BenjaminMurga)  
-> **Version:** 2.5.0  
+> **Version:** 2.6.0  
 > **Repository:** [https://github.com/BenjaminMurga/WebAtelier](https://github.com/BenjaminMurga/WebAtelier)  
 > **Target:** Pi, Codex, Claude Code, Cursor, and Open Agent Ecosystems.
 
@@ -37,6 +37,9 @@
 5. **Interactive 3D & Motion:** Real-time WebGL/WebGPU, Three.js with 360° product material configurator, mandatory VRAM disposal (`dispose()`), and GSAP ScrollTrigger respecting `prefers-reduced-motion`.
 6. **Modern WordPress:** Full Site Editing (FSE), `theme.json` v3, Interactivity API, and strict PHP sanitization (`esc_html`, `wp_kses_post`).
 7. **SEO, AEO, GEO & LLMO:** Schema.org JSON-LD, question-driven headers, verified executive summaries, Wikidata entity linking (`sameAs`), canonical `llms.txt`, and AI crawler permissions in `robots.txt`.
+8. **Persistent Project Memory:** The agent forgets, the project remembers. `AGENTS.md`, an append-only `HANDOFF.md` with six fixed fields, `DESIGN-SPEC.md`, and `docs/memory/` (decisions, components, glossary, open questions, known issues). Read before writing code, written before declaring work done.
+9. **Plain-Language Reporting:** Every finished task is explained as if to a ten-year-old, but complete: what is ready, what you can do now, how to check it yourself, what is left. No code blocks, no file or function names, no unexplained acronyms. Multi-stage work becomes a timeline (before → now → next). Technical detail is optional and always last.
+10. **Input Data Contract:** Live thousands-separator formatting while typing (`2000` becomes `2.000` / `20.000`, locale-driven, caret-safe, raw value sent to the server), numeric-only domains that reject letters and symbols on type, paste and drop (`inputmode` + `pattern` + `beforeinput` + server validation), and non-destructive placeholders (`Ej.: 20.000` as a background hint, never pre-filled into `value`).
 
 ---
 
@@ -55,6 +58,9 @@
 5. **Experiencias 3D e Interactivas:** WebGL/WebGPU, Three.js con configurador de producto 360°, protocolo estricto de liberación de VRAM (`dispose()`) y GSAP ScrollTrigger con `prefers-reduced-motion`.
 6. **WordPress Contemporáneo:** Block Themes nativos, `theme.json` v3, Interactivity API y saneamiento riguroso.
 7. **SEO, AEO, GEO y LLMO:** Marcado Schema.org JSON-LD, encabezados en formato de pregunta, resúmenes verificados, vinculación de entidades en Wikidata (`sameAs`), archivo canónico `llms.txt` y directivas en `robots.txt`.
+8. **Memoria Persistente del Proyecto:** El agente olvida, el proyecto recuerda. `AGENTS.md`, un `HANDOFF.md` append-only con seis campos fijos, `DESIGN-SPEC.md` y `docs/memory/` (decisiones, componentes, glosario, preguntas abiertas, defectos conocidos). Se lee antes de escribir código y se escribe antes de declarar terminado el trabajo.
+9. **Explicación Final en Lenguaje Simple:** Cada tarea terminada se explica como si fuera para alguien de diez años, pero completa: qué quedó listo, qué puedes hacer ahora, cómo comprobarlo tú mismo y qué falta. Sin bloques de código, sin nombres de archivos o funciones, sin siglas sin explicar. El trabajo de varias etapas se cuenta como línea de tiempo (antes → ahora → después). El detalle técnico es opcional y siempre va al final.
+10. **Contrato de Captura de Datos:** Formato numérico en vivo con separador de miles mientras se escribe (`2000` se convierte en `2.000` / `20.000`, según locale, con cursor estable y valor crudo al servidor), dominios numéricos que rechazan letras y símbolos al teclear, pegar y arrastrar (`inputmode` + `pattern` + `beforeinput` + validación de servidor) y placeholders no destructivos (`Ej.: 20.000` como pista de fondo, nunca precargado en `value`).
 
 ---
 
@@ -128,22 +134,25 @@ WebAtelier acts as a coordinated team: **Digital Art Director + Senior WordPress
 | Your Goal / Tu Objetivo | What WebAtelier Executes / Lo que Ejecuta la Skill | Primary Modules Used |
 | :--- | :--- | :--- |
 | **New Website / Landing Page** | Starts with **Creative Brainstorming** (Fase 1), establishes your brand vibe (Apple, Swiss, Nordic, Luxury), applies the 60-30-10 color rule, builds asymmetric Bento grids, and writes semantic HTML5 with zero AI clichés. | `design-brainstorming.md`<br>`apple-design.md`<br>`design-system.md` |
-| **Audit an Existing Website** | Scans any URL in **4 real device viewports** (Mobile 375px, 414px, Tablet 768px, PC 1280px) using headless Chromium. Identifies text cuts, overflow bugs, and 19 AI fingerprints. | `audit-screen.js`<br>`anti-ai-design.md`<br>`quality-assurance.md` |
+| **Audit an Existing Website** | Scans any URL in **4 real device viewports** (Mobile 375px, 414px, Tablet 768px, PC 1280px) using headless Chromium. Identifies text cuts, overflow bugs, and the automated subset of the AI fingerprint catalog. | `audit-screen.js`<br>`anti-ai-design.md`<br>`quality-assurance.md` |
 | **Clean Up AI-Slop / Redesign** | Strips purple-blue gradients from headings, removes emoji icons, fixes broken heading jumps (H1 $\rightarrow$ H4), replaces div soup with HTML5 semantic tags, and eliminates generic SaaS cards. | `anti-ai-design.md`<br>`anti-ai-dom-auditor.js`<br>`ui-polish-interactions.md` |
 | **WordPress Block Themes / FSE** | Generates native Block Themes with `theme.json` v3, registers custom Block Patterns, implements the native WordPress *Interactivity API*, and applies strict PHP escaping (`esc_html`, `wp_kses_post`). | `wordpress.md`<br>`theme.json`<br>`accessibility-performance.md` |
 | **3D & Interactive Experiences** | Integrates Three.js / WebGL / WebGPU scenes (such as real-time 360° product material configurators), 3D perspective card tilt, and guarantees VRAM cleanup (`dispose()`) and off-screen pause. | `motion-3d.md`<br>`landing-3d.js` |
 | **Mobile-Native Touch Experience** | Solves the iOS 100vh toolbar jump (`100dvh`), kills grey tap flash, fixes sticky hover on touchscreens, eliminates iPhone input auto-zoom (16px base), and designs clean drawer menus. | `mobile-native-touch.md`<br>`accessibility-performance.md` |
+| **Explaining the Result** | Turns finished work into a report a non-technical person can act on: one-sentence result, what you can do now, numbered steps to verify it, what is left, and a timeline when the work had several stages. No code, no jargon, no hidden failures. | `plain-language-reporting.md`<br>`agent-memory.md` |
+| **Project Memory & Continuity** | Sets up persistent memory so a new session continues instead of restarting: `AGENTS.md` contract, append-only `HANDOFF.md` with six fixed fields, lightweight ADRs, component inventory, glossary, open questions and known issues. | `agent-memory.md`<br>`quality-assurance.md` |
+| **Forms & Data Input** | Formats numbers live while typing (`2000` → `2.000` / `20.000`) with locale-driven separators, caret preservation, paste normalization and raw payload submission. Blocks letters and symbols on numeric-only fields (type, paste, drop, autofill), rejects `type="number"` for money, and replaces destructive example text with non-destructive placeholders. | `input-ux.md`<br>`mobile-native-touch.md` |
 | **Generative AI Visibility (GEO / LLMO)** | Optimizes your site so ChatGPT, Perplexity, Gemini, and Claude cite your content: creates `llms.txt`, permissive AI `robots.txt`, structured JSON-LD schemas, and Citable-First content. | `aeo-geo.md`<br>`llms.txt`<br>`robots.txt` |
 
 ---
 
-## Reference Modules Deep-Dive / Los 13 Módulos de Referencia
+## Reference Modules Deep-Dive / Los 16 Módulos de Referencia
 
 When an agent loads WebAtelier, it queries these modules via **progressive disclosure** as needed:
 
 1. **`references/design-brainstorming.md`:** 4-dimension discovery (purpose, visual vibe, 3D level, screen factors), Anti-AI Cliché Challenge, and hard-gates before implementation.
 2. **`references/apple-design.md`:** Apple HIG philosophy (Clarity, Deference, Depth), squircle math ($n=4$), continuous curvature, concentric radii ($R_{inner} = R_{outer} - \text{Padding}$), and spring physics.
-3. **`references/anti-ai-design.md`:** Full catalog of 19 AI fingerprints, strict heading gradient bans, and automated DOM audit criteria.
+3. **`references/anti-ai-design.md`:** Full catalog of 26 AI fingerprints (including dead UI and cross-page visual drift), strict heading gradient bans, and automated DOM audit criteria.
 4. **`references/mobile-native-touch.md`:** Mobile-native platform fixes: `100dvh`, iOS safe area insets, tap highlight elimination, sticky hover gates, and input zoom fixes.
 5. **`references/ui-polish-interactions.md`:** Emil Kowalski's design engineering framework: Before/After review rubric, layered ambient multi-stop shadows, button-in-button nested architecture, and native View Transitions API.
 6. **`references/design-system.md`:** Inseparable semantic token pairs, strict 60-30-10 chromatic rule, `clamp()` fluid scales, and widescreen optical centering rules.
@@ -154,6 +163,9 @@ When an agent loads WebAtelier, it queries these modules via **progressive discl
 11. **`references/aeo-geo.md`:** Answer Engine & Generative Engine Optimization (GEO/LLMO): `llms.txt`, AI bot `robots.txt`, Citable-First 2–4 sentence answers, and Wikidata `sameAs` entity reconciliation.
 12. **`references/quality-assurance.md`:** 18-dimension evaluation rubric and CRITICAL_REJECT acceptance criteria.
 13. **`references/source-inventory.md`:** Empirical evidence base analyzing 54 real-world production web sources and documented anti-patterns.
+14. **`references/agent-memory.md`:** Persistent project memory across sessions: mandatory read protocol, append-only `HANDOFF.md` with six fixed fields, lightweight ADRs, component inventory, hygiene rules, and the anti-patterns that look like memory but are not.
+15. **`references/plain-language-reporting.md`:** Final-report contract for non-technical readers: the ten-year-old test, a banned-jargon table with plain replacements, the four mandatory blocks, timeline formats (before/now/next and action → visible consequence), and the two-audiences rule (`HANDOFF.md` for agents, the reply for people).
+16. **`references/input-ux.md`:** Live thousands-separator formatting (locale-driven, caret-safe, precision-safe, raw payload), numeric-only enforcement across the four defense layers (`inputmode`, `pattern`, `beforeinput`, server), digit-based length limits, decimal handling, and non-destructive placeholders with an acceptance checklist and symptom matrix.
 
 ---
 
@@ -165,7 +177,7 @@ Copy and paste these exact prompts into **Pi, Cursor, Claude Code, or Codex** to
 > *"Actúa bajo la Skill WebAtelier. Inicia con la Fase 1 de Brainstorming para conceptualizar una landing page de alta gama para [tu proyecto/producto]. Calibra el universo estético entre Minimalismo Apple y Editorial Suizo, define la regla 60-30-10 y preséntame la especificación de diseño antes de escribir código."*
 
 ### 2. Auditar y Eliminar Huellas de IA de una Web Existente
-> *"Usa WebAtelier para auditar esta página web [HTML o URL]. Revisa las 19 huellas de IA (degradados en titulares, emojis en H1, sopa de divs, badges artificiales), ejecuta la herramienta `scripts/audit-screen.js` en 4 pantallas para verificar que no haya desbordamiento horizontal y entrégame la versión refactorizada."*
+> *"Usa WebAtelier para auditar esta página web [HTML o URL]. Revisa las 26 huellas de IA (degradados en titulares, emojis en H1, sopa de divs, badges artificiales, funcionalidades falsas y deriva visual entre páginas), ejecuta la herramienta `scripts/audit-screen.js` en 4 pantallas para verificar que no haya desbordamiento horizontal y entrégame la versión refactorizada."*
 
 ### 3. Crear un Componente o Tema para WordPress FSE
 > *"Bajo las directrices de WebAtelier, crea un Block Pattern de Gutenberg para una grilla Bento asimétrica (8/4 columnas) utilizando tokens de `theme.json` v3, radios concéntricos matemáticos y la Interactivity API para el filtrado en el cliente sin recargar la página."*
@@ -175,9 +187,9 @@ Copy and paste these exact prompts into **Pi, Cursor, Claude Code, or Codex** to
 
 ---
 
-## Engineering Work Style & UI/UX Principles (v2.5.0) / Estilo de Trabajo y Principios UI/UX
+## Engineering Work Style & UI/UX Principles (v2.6.0) / Estilo de Trabajo y Principios UI/UX
 
-WebAtelier v2.5.0 codifica un contrato riguroso de ingeniería y diseño para que los agentes razonen con criterio arquitectónico:
+WebAtelier v2.6.0 codifica un contrato riguroso de ingeniería y diseño para que los agentes razonen con criterio arquitectónico:
 
 ### 🛠️ Estilo de Trabajo (Engineering Mindset)
 * **Principios Fundamentales Primero:** Confirma el objetivo real, las restricciones técnicas y los criterios de éxito antes de empezar cualquier desarrollo.
@@ -190,6 +202,11 @@ WebAtelier v2.5.0 codifica un contrato riguroso de ingeniería y diseño para qu
 * **Función clara por elemento:** Cada elemento debe cumplir una función clara para el usuario: evita eslóganes vacíos, elementos decorativos superfluos, tarjetas anidadas (*cards-inside-cards*) e información repetida.
 * **Divulgación Progresiva (*Progressive Disclosure*):** Muestra explicaciones solo para situaciones anormales o acciones obligatorias. Coloca los detalles secundarios detrás de mecanismos de divulgación progresiva (muéstralos únicamente cuando sean necesarios).
 * **Coherencia y Contención:** Mantén la coherencia con las pantallas existentes. Prioriza eliminar o simplificar elementos antes que agregar otros nuevos. No rediseñes toda la página para modificar una sola parte.
+* **Formato numérico en vivo:** Todo campo de dinero o cantidad muestra el separador de miles mientras se escribe (`2.000`, `20.000`). El separador proviene del locale del proyecto, el cursor no salta y el servidor recibe el valor crudo.
+* **Placeholders no destructivos:** El ejemplo va como pista de fondo (`Ej.: 20.000`), nunca dentro de `value` ni del `<textarea>`. Nada que borrar antes de escribir y nada que se envíe por accidente.
+* **Cero funcionalidades falsas:** Ningún botón, formulario, enlace, pestaña o toggle aparenta funcionar sin hacerlo. Si el backend no existe, el control se declara no disponible o se elimina; jamás se simula la acción.
+* **Cero deriva visual:** Tipografías, espaciado, radios, botones y paleta provienen de los mismos tokens en todas las páginas. Un componente se reutiliza, no se re-implementa.
+* **Entradas dentro de su dominio:** Un campo que solo admite números rechaza letras, símbolos y espacios al teclear, pegar, arrastrar y autocompletar. Se filtra en `beforeinput` con `pattern` y `inputmode`, y el servidor valida igual. Los dominios alfanuméricos (RUT, patentes) usan su propio patrón en lugar de bloquear a ciegas.
 
 ---
 
@@ -200,14 +217,14 @@ WebAtelier v2.5.0 codifica un contrato riguroso de ingeniería y diseño para qu
 
 ### English 🇺🇸 / 🇬🇧
 WebAtelier is engineered around a **100% transparent, inspect-first architecture**:
-* **Zero Black Boxes:** Everything the agent executes is governed by plain Markdown files (`SKILL.md` and the 13 reference modules in `references/`). No compiled binaries, no obfuscated telemetry, and no hidden prompt injections.
+* **Zero Black Boxes:** Everything the agent executes is governed by plain Markdown files (`SKILL.md` and the 16 reference modules in `references/`). No compiled binaries, no obfuscated telemetry, and no hidden prompt injections.
 * **Independent Security Audit (Grade: A+ Verified Safe):** Audited by AgentShield against the Cloudflare Security Audit Specification (AI & LLM) and OWASP LLM Top 10 — certified 0 prompt injections, 0 tool-argument sink injections, 0 credential leak vectors, and verified MCP trust boundaries.
 * **Deterministic Guardrails:** Prohibitions (e.g. banning purple gradients, single italic words, or missing mobile touch targets) are codified as verifiable criteria and open-source scripts (`scripts/anti-ai-dom-auditor.js`).
 * **Non-Destructive by Default:** WebAtelier prioritizes read-only analysis and creative brainstorming (Phase 1) with explicit human confirmation gates before modifying or writing code in your workspace.
 
 ### Resumen en Español 🇨🇱 / 🇪🇸
 WebAtelier está diseñada bajo una **arquitectura 100% transparente y auditable**:
-* **Cero Cajas Negras:** Todo lo que ejecuta el agente está gobernado por archivos Markdown legibles (`SKILL.md` y los 13 módulos de referencia en `references/`). Sin binarios compilados, sin telemetría opaca y sin inyecciones de prompts ocultas.
+* **Cero Cajas Negras:** Todo lo que ejecuta el agente está gobernado por archivos Markdown legibles (`SKILL.md` y los 16 módulos de referencia en `references/`). Sin binarios compilados, sin telemetría opaca y sin inyecciones de prompts ocultas.
 * **Auditoría de Seguridad Independiente (Calificación A+ Verificada):** Auditada por AgentShield contra las especificaciones de seguridad Cloudflare AI y el OWASP LLM Top 10 — certificando 0 inyecciones de prompts, 0 sumideros de ejecución insegura, 0 vectores de fuga de credenciales y fronteras de confianza verificadas.
 * **Límites Deterministas:** Las prohibiciones (ej. degradados morados en titulares, cursivas aisladas o elementos táctiles inferiores a 44px) están codificadas en criterios verificables y scripts de código abierto (`scripts/anti-ai-dom-auditor.js`).
 * **No Destructivo por Defecto:** WebAtelier prioriza el análisis de sólo lectura y la concepción creativa (Fase 1) con filtros obligatorios de aprobación humana antes de modificar o crear código en el espacio de trabajo.

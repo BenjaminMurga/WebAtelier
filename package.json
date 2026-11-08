@@ -1,7 +1,7 @@
 {
   "name": "web-atelier",
-  "version": "2.5.0",
-  "description": "WebAtelier: Professional digital atelier agent skill combining Apple Design, Three.js 3D, Emil Kowalski UI Polish, Mobile-Native Touch, WordPress Block Themes, Anti-AI Guardrails, and SEO/AEO/GEO/LLMO.",
+  "version": "2.6.0",
+  "description": "WebAtelier: Professional digital atelier agent skill combining Apple Design, Three.js 3D, Emil Kowalski UI Polish, Mobile-Native Touch, live number formatting and non-destructive placeholders, WordPress Block Themes, Anti-AI Guardrails, and SEO/AEO/GEO/LLMO.",
   "type": "module",
   "author": "Benjamin Murga <benjamin.a.murga@gmail.com>",
   "license": "MIT",
