@@ -267,13 +267,6 @@ p {
   gap: var(--space-2);
 }
 
-@media (min-width: 880px) {
-  .header-container {
-    padding: var(--space-3) var(--space-6);
-    gap: var(--space-4);
-  }
-}
-
 .brand-identity {
   display: flex;
   align-items: center;
@@ -301,7 +294,30 @@ p {
   display: none;
 }
 
-@media (min-width: 880px) {
+.header-actions-mobile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Punto de ruptura único del menú de escritorio.
+   Los diez enlaces del menú horizontal miden 763px de ancho natural. La
+   cabecera solo se los puede dar a partir de 1255px de ventana; se usa 1280px
+   porque es el max-width de .header-container, de modo que por encima de ese
+   valor la cabecera ya no se comprime nunca (29px de holgura).
+   Por debajo, la cabecera usa el botón de tema compacto y el drawer lateral
+   con todos los enlaces, el selector de tema y el tamaño de lectura.
+   El mismo valor reaparece en la regla que oculta .mobile-drawer (sección 5)
+   porque una @media no puede reutilizar un valor declarado.
+   -------------------------------------------------------------------------- */
+@media (min-width: 1280px) {
+  .header-container {
+    padding: var(--space-3) var(--space-6);
+    gap: var(--space-4);
+  }
+
   .site-nav {
     display: flex;
     align-items: center;
@@ -331,18 +347,15 @@ p {
     align-items: center;
     gap: var(--space-3);
   }
-}
 
-.header-actions-mobile {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  flex-shrink: 0;
-}
-
-@media (min-width: 880px) {
   .header-actions-mobile {
     display: none;
+  }
+
+  /* Si el drawer estaba abierto al ampliar por encima del umbral, el bloqueo
+     de scroll de body.drawer-open no puede sobrevivir sin drawer visible. */
+  body.drawer-open {
+    overflow-y: auto;
   }
 }
 
@@ -433,7 +446,8 @@ p {
   transform: translateY(0);
 }
 
-@media (min-width: 880px) {
+/* Por encima del punto de ruptura del menú el drawer no existe. */
+@media (min-width: 1280px) {
   .mobile-drawer {
     display: none !important;
   }

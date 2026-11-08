@@ -95,7 +95,9 @@
   color: var(--ink-secondary);
 }
 
-@media (min-width: 880px) {
+/* Mismo umbral que el menú de escritorio: la página pasa a la maquetación
+   ancha cuando la cabecera ya muestra la navegación horizontal completa. */
+@media (min-width: 1280px) {
   .news-entry {
     grid-template-columns: minmax(0, var(--news-meta-column)) minmax(0, 1fr);
     column-gap: var(--space-8);
