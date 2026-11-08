@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Novedades · Historial de versiones de WebAtelier</title>
+  <meta name="description" content="Historial de versiones de WebAtelier: qué cambió en la v2.3.0, v2.4.0, v2.5.0 y v2.6.0, y qué capacidades llegaron antes." />
+  <link rel="canonical" href="https://benjaminmurga.github.io/WebAtelier/news.html" />
+
+  <!-- OpenGraph / Social Cards -->
+  <meta property="og:title" content="Novedades · Historial de versiones de WebAtelier" />
+  <meta property="og:description" content="Qué cambió en cada versión de WebAtelier: captura de datos, memoria del proyecto, disciplina de ingeniería, diseño móvil nativo y confianza auditable." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://benjaminmurga.github.io/WebAtelier/news.html" />
+
+  <!-- Estilos Centrales de WebAtelier -->
+  <link rel="stylesheet" href="styles/anti-ai-reset-and-tokens.css?v=2.6.0" />
+  <link rel="stylesheet" href="styles/landing.css?v=2.6.0" />
+  <link rel="stylesheet" href="styles/news.css?v=2.6.0" />
+
+  <!-- Datos Estructurados Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Historial de versiones de WebAtelier",
+    "description": "Versiones publicadas de WebAtelier, de la más reciente a la más antigua.",
+    "itemListOrder": "https://schema.org/ItemListOrderDescending",
+    "numberOfItems": 4,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "WebAtelier v2.6.0: captura de datos, memoria del proyecto y reporte final",
+        "url": "https://benjaminmurga.github.io/WebAtelier/news.html#v2-6-0"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "WebAtelier v2.5.0: mentalidad de ingeniería y pureza de interfaz",
+        "url": "https://benjaminmurga.github.io/WebAtelier/news.html#v2-5-0"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "WebAtelier v2.4.0: confianza auditable, instalación y playground",
+        "url": "https://benjaminmurga.github.io/WebAtelier/news.html#v2-4-0"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "WebAtelier v2.3.0: diseño móvil nativo y pulido de interfaz",
+        "url": "https://benjaminmurga.github.io/WebAtelier/news.html#v2-3-0"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- 1. Enlace Accesible de Salto (Skip Link) -->
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <!-- 2. Cabecera con Material Translúcido (Liquid Glass) -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="brand-identity" aria-label="WebAtelier Inicio">
+        <span>WebAtelier</span>
+        <span class="brand-badge">v2.6.0</span>
+      </a>
+
+      <!-- Navegación Semántica de Escritorio (Visible >= 880px) -->
+      <nav class="site-nav" aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="index.html#roles" class="nav-link">Roles</a></li>
+          <li><a href="index.html#comparativa" class="nav-link">Comparativa</a></li>
+          <li><a href="index.html#benchmark" class="nav-link">Métricas VS</a></li>
+          <li><a href="index.html#playground" class="nav-link">Playground</a></li>
+          <li><a href="index.html#prompts" class="nav-link">Prompts</a></li>
+          <li><a href="index.html#geo-llmo" class="nav-link">GEO / LLMO</a></li>
+          <li><a href="index.html#auditor-en-vivo" class="nav-link">Auditor</a></li>
+          <li><a href="index.html#confianza" class="nav-link">Confianza</a></li>
+          <li><a href="index.html#instalacion" class="nav-link">Instalar</a></li>
+          <li><a href="news.html" class="nav-link" aria-current="page">Novedades</a></li>
+        </ul>
+      </nav>
+
+      <!-- Acciones de Escritorio (Visible >= 880px) -->
+      <div class="header-actions-desktop">
+        <div class="reading-controls" role="group" aria-label="Esquema de color">
+          <button type="button" class="btn-toggle active" data-set-theme="auto" title="Automático">Auto</button>
+          <button type="button" class="btn-toggle" data-set-theme="light" title="Modo Claro">Claro</button>
+          <button type="button" class="btn-toggle" data-set-theme="dark" title="Modo Oscuro">Oscuro</button>
+        </div>
+
+        <a href="https://github.com/BenjaminMurga/WebAtelier" class="btn-primary" target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+      </div>
+
+      <!-- Acciones Móviles Compactas (Visible < 880px) -->
+      <div class="header-actions-mobile">
+        <button type="button" class="theme-icon-btn" id="mobile-theme-btn" aria-label="Alternar modo claro u oscuro" title="Alternar tema">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <button type="button" class="menu-toggle-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Abrir menú de navegación">
+          <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Desplegable Móvil (Drawer con Backdrop Filter) -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <div class="drawer-inner">
+        <nav class="mobile-nav" aria-label="Navegación móvil">
+          <ul class="mobile-nav-links">
+            <li><a href="index.html#roles" class="mobile-nav-link">Roles del Atelier</a></li>
+            <li><a href="index.html#comparativa" class="mobile-nav-link">Comparativa IA vs WebAtelier</a></li>
+            <li><a href="index.html#benchmark" class="mobile-nav-link">Pruebas y Métricas (VS)</a></li>
+            <li><a href="index.html#playground" class="mobile-nav-link">Playground Interactivo</a></li>
+            <li><a href="index.html#prompts" class="mobile-nav-link">Recetario de Prompts</a></li>
+            <li><a href="index.html#bento" class="mobile-nav-link">Arquitectura &amp; Bento Grids</a></li>
+            <li><a href="index.html#geo-llmo" class="mobile-nav-link">GEO &amp; LLMO para Motores de IA</a></li>
+            <li><a href="index.html#dimensiones" class="mobile-nav-link">Las 18 Dimensiones de QA</a></li>
+            <li><a href="index.html#auditor-en-vivo" class="mobile-nav-link">Auditor DOM en Vivo</a></li>
+            <li><a href="index.html#confianza" class="mobile-nav-link">Confianza &amp; Cero Cajas Negras</a></li>
+            <li><a href="index.html#instalacion" class="mobile-nav-link">Guía de Instalación</a></li>
+            <li><a href="news.html" class="mobile-nav-link" aria-current="page">Novedades</a></li>
+          </ul>
+        </nav>
+
+        <div class="drawer-divider"></div>
+
+        <div class="drawer-controls-group">
+          <span class="drawer-section-title">Esquema de Color</span>
+          <div class="reading-controls-drawer" role="group" aria-label="Esquema de color móvil">
+            <button type="button" class="btn-toggle active" data-set-theme="auto">Auto</button>
+            <button type="button" class="btn-toggle" data-set-theme="light">Claro</button>
+            <button type="button" class="btn-toggle" data-set-theme="dark">Oscuro</button>
+          </div>
+        </div>
+
+        <div class="drawer-controls-group">
+          <span class="drawer-section-title">Tamaño de Lectura</span>
+          <div class="reading-controls-drawer" role="group" aria-label="Tamaño de lectura móvil">
+            <button type="button" class="btn-toggle" data-set-font="small">A-</button>
+            <button type="button" class="btn-toggle active" data-set-font="standard">Estándar</button>
+            <button type="button" class="btn-toggle" data-set-font="large">A+</button>
+          </div>
+        </div>
+
+        <div class="drawer-cta">
+          <a href="https://github.com/BenjaminMurga/WebAtelier" class="btn-primary" target="_blank" rel="noopener noreferrer" style="width: 100%;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+            </svg>
+            Ver en GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Contenido Principal -->
+  <main id="main-content">
+
+    <!-- Historial de Versiones -->
+    <section class="section-wrapper section-centered" aria-labelledby="novedades-titulo">
+      <header class="section-header-centered">
+        <p class="hero-kicker">Registro de cambios</p>
+        <h1 id="novedades-titulo">Novedades</h1>
+        <p class="section-lead-centered">Versiones publicadas de la v2.3.0 a la v2.6.0, con la entrega más reciente primero.</p>
+      </header>
+
+      <ol class="news-timeline">
+        <li class="news-timeline-item">
+          <article class="news-entry" aria-labelledby="v2-6-0">
+            <p class="news-entry-meta">
+              <span class="news-version">v2.6.0</span>
+              <time datetime="2026-11-07">7 de noviembre de 2026</time>
+            </p>
+            <h2 class="news-entry-title" id="v2-6-0">Captura de datos, memoria del proyecto y reporte final</h2>
+            <ul class="news-changes">
+              <li>Nuevo módulo de captura de datos: formato numérico en vivo (<code>2000</code> se ve como <code>2.000</code> y <code>20000</code> como <code>20.000</code>), restricción a solo números en cuatro capas y placeholders no destructivos.</li>
+              <li>Nuevo módulo de memoria persistente del proyecto: <code>AGENTS.md</code>, <code>HANDOFF.md</code>, <code>DESIGN-SPEC.md</code> y <code>docs/memory/</code>.</li>
+              <li>Nuevo módulo de reporte final en lenguaje simple, sin tecnicismos ni código.</li>
+              <li>Catálogo Anti-AI de 24 a 26 huellas: funcionalidades falsas (<em>Dead UI</em>) y deriva visual entre páginas.</li>
+              <li>Módulos de referencia de 13 a 16.</li>
+              <li>Sello de seguridad AgentShield A+, <code>bun.lock</code> y galería de capturas automatizada con Playwright.</li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="news-timeline-item">
+          <article class="news-entry" aria-labelledby="v2-5-0">
+            <p class="news-entry-meta">
+              <span class="news-version">v2.5.0</span>
+              <time datetime="2026-10-23">23 de octubre de 2026</time>
+            </p>
+            <h2 class="news-entry-title" id="v2-5-0">Mentalidad de ingeniería y pureza de interfaz</h2>
+            <ul class="news-changes">
+              <li>Mentalidad de ingeniería: principios fundamentales, corrección de raíz, trazabilidad en <code>HANDOFF.md</code> y presupuesto de rendimiento.</li>
+              <li>Estándares de pureza UI/UX: divulgación progresiva, contención y cero etiquetas secundarias.</li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="news-timeline-item">
+          <article class="news-entry" aria-labelledby="v2-4-0">
+            <p class="news-entry-meta">
+              <span class="news-version">v2.4.0</span>
+              <time datetime="2026-10-23">23 de octubre de 2026</time>
+            </p>
+            <h2 class="news-entry-title" id="v2-4-0">Confianza auditable, instalación y playground</h2>
+            <ul class="news-changes">
+              <li>Mentalidad de ingeniería y estándares de pureza UI/UX Anti-AI.</li>
+              <li>Sección de confianza y auditabilidad: cero cajas negras.</li>
+              <li>Guía de instalación para Claude Code y comando <code>npm run update</code>.</li>
+              <li>Playground interactivo de capacidades y recetario de prompts.</li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="news-timeline-item">
+          <article class="news-entry" aria-labelledby="v2-3-0">
+            <p class="news-entry-meta">
+              <span class="news-version">v2.3.0</span>
+              <time datetime="2026-10-21">21 de octubre de 2026</time>
+            </p>
+            <h2 class="news-entry-title" id="v2-3-0">Diseño móvil nativo y pulido de interfaz</h2>
+            <ul class="news-changes">
+              <li>Diseño móvil nativo: <code>100dvh</code>, áreas seguras y eliminación del destello táctil.</li>
+              <li>Pulido de interfaz estilo Emil Kowalski: sombras ambientales por capas y botón anidado (<em>Island CTA</em>).</li>
+              <li>View Transitions API y diseño adaptable universal.</li>
+            </ul>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Entregas sin Etiqueta de Versión -->
+    <section class="section-wrapper" aria-labelledby="versiones-anteriores-titulo">
+      <header class="section-header-centered">
+        <h2 id="versiones-anteriores-titulo">Versiones anteriores</h2>
+        <p class="section-lead-centered">Entregas previas a la v2.3.0.</p>
+      </header>
+
+      <ul class="news-changes news-legacy-list">
+        <li>Módulo de concepción creativa con desafío anti-cliché y aprobación obligatoria antes de programar.</li>
+        <li>Configurador 3D de materiales en tiempo real y benchmark visual comparativo.</li>
+        <li>Centrado óptico en pantallas ultra anchas.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- 4. Pie de Página -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-credits">
+        <strong>WebAtelier</strong> · Creado y Diseñado por <strong>Benjamin Murga</strong> (<a href="https://github.com/BenjaminMurga" target="_blank" rel="noopener noreferrer" style="color: var(--text-primary); text-decoration: underline;">@BenjaminMurga</a>).
+        <div style="color: var(--text-tertiary); font-size: 0.8rem; margin-top: 4px;">
+          Distribuido bajo Licencia MIT · Estándares WCAG 2.2 AA · Three.js WebGL &amp; WebGPU · Cero AI Slop.
+        </div>
+        <div style="margin-top: 8px;">
+          <a href="https://merx.help/shield" target="_blank" rel="noopener noreferrer" style="display: inline-block; text-decoration: none;" title="AgentShield: Grade A+ Verified Safe">
+            <img src="https://merx.help/badge/A+.svg" alt="AgentShield Security: A+" height="20" style="vertical-align: middle; border-radius: 4px;" />
+          </a>
+        </div>
+      </div>
+
+      <ul class="footer-links">
+        <li><a href="https://github.com/BenjaminMurga/WebAtelier" target="_blank" rel="noopener noreferrer">Repositorio GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/benjamin-a-murga/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/BenjaminMurga/WebAtelier/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licencia MIT</a></li>
+        <li><a href="index.html">Inicio</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- 5. Interactividad de la Página de Novedades (tema y drawer móvil) -->
+  <script type="module" src="scripts/news.js?v=2.6.0"></script>
+
+</body>
+</html>

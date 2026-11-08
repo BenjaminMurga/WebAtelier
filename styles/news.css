@@ -1,0 +1,183 @@
+/* ==========================================================================
+   WebAtelier - Página de Novedades (news.html)
+   Solo lo específico del historial de versiones. La cabecera, el drawer, los
+   botones y el pie provienen de styles/landing.css; los colores, radios y
+   curvas provienen de styles/anti-ai-reset-and-tokens.css.
+   ========================================================================== */
+
+:root {
+  /* Ancho de la columna de versión/fecha en pantallas anchas (geometría de
+     maquetación, no ritmo de espaciado). */
+  --news-meta-column: 168px;
+
+  /* Puente de tokens: los del reset solo declaran variante por
+     prefers-color-scheme, mientras que el selector de tema del sitio escribe
+     [data-theme] en el elemento raíz. Se alinean al sistema existente sin
+     introducir ningún valor nuevo. */
+  --surface-primary: var(--bg-main);
+  --surface-secondary: var(--bg-surface);
+  --surface-card: var(--bg-surface-elevated);
+  --ink-primary: var(--text-primary);
+  --ink-secondary: var(--text-secondary);
+  --brand-solid: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   1. Página actual en la navegación
+   -------------------------------------------------------------------------- */
+.nav-link[aria-current="page"] {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.mobile-nav-link[aria-current="page"] {
+  color: var(--ink-primary);
+  border-bottom-color: var(--brand-solid);
+}
+
+/* --------------------------------------------------------------------------
+   2. Estructura del historial
+   -------------------------------------------------------------------------- */
+.news-timeline {
+  list-style: none;
+  width: 100%;
+  max-width: 860px;
+  margin: var(--space-10) auto 0 auto;
+  padding: 0;
+}
+
+@media (min-width: 768px) {
+  .news-timeline {
+    margin-top: var(--space-12);
+  }
+}
+
+.news-timeline-item {
+  position: relative;
+  padding-left: var(--space-6);
+  padding-bottom: var(--space-10);
+  border-left: 1px solid var(--border-hairline);
+  min-width: 0;
+}
+
+.news-timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+/* Marcador del historial, centrado sobre el filete del carril. */
+.news-timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: calc((var(--space-2) / -2) - 1px); /* -1px compensa el filete de 1px */
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: 50%;
+  background: var(--ink-secondary);
+}
+
+@media (min-width: 768px) {
+  .news-timeline-item {
+    padding-left: var(--space-8);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Entrada de versión
+   -------------------------------------------------------------------------- */
+.news-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-3);
+  align-items: start;
+  min-width: 0;
+  overflow-wrap: break-word;
+  color: var(--ink-secondary);
+}
+
+@media (min-width: 880px) {
+  .news-entry {
+    grid-template-columns: minmax(0, var(--news-meta-column)) minmax(0, 1fr);
+    column-gap: var(--space-8);
+    row-gap: var(--space-4);
+  }
+
+  .news-entry-meta {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .news-entry-title {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .news-changes {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+.news-entry-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  font-size: var(--font-caption);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.news-version {
+  font-family: var(--font-mono);
+  font-size: var(--font-body);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+}
+
+.news-entry-title {
+  margin: 0;
+  font-size: var(--font-h3);
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+}
+
+/* --------------------------------------------------------------------------
+   4. Detalle de cambios
+   -------------------------------------------------------------------------- */
+.news-changes {
+  margin: 0;
+  padding-left: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--font-body);
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  max-width: 68ch;
+}
+
+.news-changes li::marker {
+  color: var(--ink-secondary);
+}
+
+.news-changes code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  color: var(--ink-primary);
+  background: none;
+}
+
+.news-legacy-list {
+  max-width: 860px;
+  margin: var(--space-8) auto 0 auto;
+  padding-left: var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .news-legacy-list {
+    margin-top: var(--space-10);
+  }
+}

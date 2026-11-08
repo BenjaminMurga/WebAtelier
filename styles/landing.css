@@ -311,7 +311,7 @@ p {
   .nav-links {
     display: flex;
     list-style: none;
-    gap: var(--space-6);
+    gap: var(--space-3);
   }
 
   .nav-link {
